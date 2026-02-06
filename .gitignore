@@ -1,0 +1,61 @@
+### --- SEGURANÇA E SEGREDOS (CRÍTICO) ---
+.env
+.env.*
+!.env.example
+secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+
+### --- PYTHON (CORE) ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+
+### --- STREAMLIT & UI ---
+.streamlit/config.toml
+.streamlit/secrets.toml
+# Mantemos o diretório, mas ignoramos segredos
+static/
+
+### --- TESTES E COBERTURA ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+test_output.txt
+*.log
+
+### --- IDE & EDITORES ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.history/
+.project
+.pydevproject
+.settings/
+
+### --- SISTEMA E DESPERDÍCIO ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.ipynb_checkpoints/
+
+### --- ARQUIVOS DE DADOS (LOCAL ONLY) ---
+# Evita subir fotos de cartões reais usadas em testes manuais
+data/
+temp/
+tests/data/output/
