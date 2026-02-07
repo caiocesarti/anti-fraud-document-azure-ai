@@ -5,14 +5,14 @@
 Aplicação educacional que demonstra um fluxo de **análise de documentos** no **Microsoft Azure**:
 1) Upload de imagem para **Azure Blob Storage**
 2) Extração de campos via **Azure Document Intelligence** (*prebuilt-creditCard*)
-39) Regras simples de validação para classificar o cartão como **válido** ou **inválido**
+3) Regras simples de validação para classificar o cartão como **válido** ou **inválido**
 
 ---
 
-### 🚀 **Status do Projeto: Portfólio Técnico & MVP**
+### 📋 **Status do Projeto: Portfólio Técnico & MVP**
 Este é um **projeto educacional/portfólio técnico** que demonstra a integração com **Azure AI** e a aplicação de engenharia de software (**Clean Architecture**, testes automatizados e **Segurança PII**). 
 
-## 🚀 Funcionalidades
+## ⚙️ Funcionalidades
 
 - **Upload**: envio de imagens para **Azure Blob Storage**.
 - **Extração via IA**: detecção de campos do cartão (ex.: nome, número, banco, validade) usando **Azure Document Intelligence**.
@@ -124,34 +124,29 @@ Este projeto implementa **Security by Design**:
 2.  **Gestão de Segredos**: Classe `SecretStr` customizada previne vazamento acidental de credenciais em outputs de console ou logs de erro.
 3.  **Validação de Input**: Sanitização rigorosa contra *Path Traversal* e validação de tipos de arquivo (MIME type/Magic Numbers).
 
-### ⚠️ Gaps para Produção
-Este projeto **NÃO** está pronto para produção empresarial sem as seguintes adições:
+## 🎯 Roadmap para Produção
 
-**Segurança & Compliance:**
-- [ ] **Autenticação**: OAuth 2.0 / Azure AD (Microsoft Entra ID).
-- [ ] **Autorização**: Role-based Access Control (RBAC).
-- [ ] **Auditoria**: Logs completos de trilha de auditoria (compliance).
-- [ ] **LGPD/GDPR**: Gestão de consentimento e ciclo de vida de dados PII.
-- [ ] **Rate Limiting**: Proteção por usuário/IP e WAF (Web Application Firewall).
+Este projeto demonstra a lógica central e a integração com IA. Para uma implementação em escala empresarial, os seguintes pilares de nível de preparação técnica seriam endereçados:
 
-**Observabilidade:**
-- [ ] **Monitoramento**: Integração com Azure Application Insights ou Sentry.
-- [ ] **Métricas de Negócio**: Taxa de aprovação, tempo de análise e custos.
-- [ ] **Alertas**: Notificações automáticas de falhas ou latência.
-- [ ] **Distributed Tracing**: Rastreabilidade completa do fluxo.
+### 🛡️ Segurança & Compliance
+- **Autenticação e Autorização**: Integração com Azure AD (Entra ID) e RBAC para controle de acesso fino.
+- **LGPD**: Implementação de fluxos de consentimento e governança de dados PII (ciclo de vida e deleção).
+- **Proteção de Rede**: Implementação de Rate Limiting e WAF (Web Application Firewall) no Front-Door da Azure.
 
-**Infraestrutura:**
-- [ ] **IaC**: Provisionamento via Terraform ou Bicep.
-- [ ] **CI/CD**: Deploy automatizado multi-ambiente (dev/staging/prod).
-- [ ] **Secrets management**: Uso de Azure Key Vault.
-- [ ] **Escalabilidade**: Load balancing e auto-scaling.
-- [ ] **Resiliência**: Backup automático e Disaster Recovery.
+### 📈 Observabilidade & Monitoramento
+- **Rastreabilidade**: Integração com Azure Application Insights para Distributed Tracing.
+- **Métricas de Negócio**: Dashboards de performance (taxa de aprovação, latência de OCR e custos FinOps).
+- **Alertas**: Notificações automáticas para falhas críticas ou anomalias em tempo real.
 
-**Resiliência & Estabilidade:**
-- [ ] **Retry Logic**: Implementação de exponential backoff.
-- [ ] **Circuit Breaker**: Proteção contra falhas nas APIs da Azure.
-- [ ] **Graceful Degradation**: Fallback para falhas críticas de IA.
-- [ ] **Health Checks**: Readiness e Liveness probes.
+### 🏗️ Infraestrutura & DevOps
+- **IaC (Infrastructure as Code)**: Provisionamento via Terraform ou Bicep.
+- **CI/CD**: Pipelines automatizados para deploys em ambientes de Dev, Staging e Produção.
+- **Secrets Management**: Migração de variáveis `.env` para o Azure Key Vault.
+
+### 🔧 Resiliência & Estabilidade
+- **Estratégias de Fallback**: Lógica de Retry com Exponential Backoff e Circuit Breaker para APIs de IA.
+- **Health Checks**: Implementação de Readiness e Liveness probes para orquestração.
+- **Escalabilidade**: Configuração de auto-scaling baseada em demanda.
 
 👤 Autor
 

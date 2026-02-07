@@ -7,12 +7,12 @@ Educational app that demonstrates a **document analysis** flow on **Microsoft Az
 2) Extract fields using **Azure Document Intelligence** (*prebuilt-creditCard*)
 3) Apply simple validation rules to classify the card as **valid** or **invalid**
 
-### 🚀 **Project Status: Technical Portfolio & MVP**
+### 📋 **Project Status: Technical Portfolio & MVP**
 This is an **educational/technical portfolio project** that demonstrates advanced integration with **Azure AI** and the application of engineering best practices (**Clean Architecture**, automated testing, and **PII Security**).
 
 While the system follows senior-level technical maturity standards (**Security-by-Design**) and is validated for basic execution (MVP / Pilot), it serves primarily as a showcase of architectural and technical competencies.
 
-## 🚀 Features
+## ⚙️ Features
 
 - **Upload**: sends images to **Azure Blob Storage**.
 - **AI Extraction**: detects card fields (e.g., name, number, bank, expiration) using **Azure Document Intelligence**.
@@ -122,34 +122,28 @@ Avoid logging sensitive data extracted from the card.
 
 In real environments, consider adding authentication/authorization, auditing, and abuse controls (rate limiting).
 
-### ⚠️ Gaps for Real Production
-This project is **NOT** ready for enterprise-grade production without the following categorized additions:
+## 🎯 Production Roadmap
+This project demonstrates the core logic and AI integration. For an enterprise-grade implementation, the following technical maturity pillars would be addressed:
 
-**Security & Compliance:**
-- [ ] **Authentication**: OAuth 2.0 / Azure AD (Microsoft Entra ID).
-- [ ] **Authorization**: Role-based Access Control (RBAC).
-- [ ] **Audit Trail**: Comprehensive logging of who accessed/edited data.
-- [ ] **GDPR/LGPD**: Consent management and PII lifecycle governance.
-- [ ] **Network Protection**: Rate limiting per user/IP and WAF (Web Application Firewall).
+### 🛡️ Security & Compliance
+- **Authentication & Authorization**: Integration with Azure AD (Entra ID) and RBAC for fine-grained access control.
+- **GDPR/LGPD**: Implementation of consent flows and PII data governance (lifecycle and deletion).
+- **Network Protection**: Implementing Rate Limiting and WAF (Web Application Firewall) on Azure Front-Door.
 
-**Observability:**
-- [ ] **Monitoring**: Integration with Azure Application Insights or Sentry.
-- [ ] **Business Metrics**: Dashboard for approval rates, OCR failures, and costs.
-- [ ] **Alerting**: Automated notifications for failure spikes or latency.
-- [ ] **Distributed Tracing**: Full end-to-end flow traceability.
+### 📈 Observability & Monitoring
+- **Traceability**: Integration with Azure Application Insights for Distributed Tracing.
+- **Business Metrics**: Performance dashboards (approval rates, OCR latency, and FinOps costs).
+- **Alerting**: Automated notifications for critical failures or real-time anomalies.
 
-**Infrastructure:**
-- [ ] **IaC**: Resource provisioning via Terraform or Bicep.
-- [ ] **CI/CD**: Automated pipelines for multi-environment deployment (dev/staging/prod).
-- [ ] **Secrets Management**: Using Azure Key Vault instead of local `.env`.
-- [ ] **Scalability**: Load balancing and auto-scaling configurations.
-- [ ] **Resilience**: Automated backups and Disaster Recovery plans.
+### 🏗️ Infrastructure & DevOps
+- **IaC (Infrastructure as Code)**: Provisioning via Terraform or Bicep.
+- **CI/CD**: Automated pipelines for deployment to Dev, Staging, and Production environments.
+- **Secrets Management**: Migrating `.env` variables to Azure Key Vault.
 
-**Resilience & Stability:**
-- [ ] **Retry Logic**: Implementation of exponential backoff.
-- [ ] **Circuit Breaker**: Protection against cascading failures in Azure APIs.
-- [ ] **Graceful Degradation**: Automatic fallback for critical AI service failures.
-- [ ] **Health Checks**: Readiness and Liveness probes.
+### 🔧 Resilience & Stability
+- **Fallback Strategies**: Retry logic with Exponential Backoff and Circuit Breaker for AI APIs.
+- **Health Checks**: Implementation of Readiness and Liveness probes for orchestration.
+- **Scalability**: Auto-scaling configuration based on demand.
 
 👤 Author
 
